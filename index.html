@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertex — Trading Platform</title>
+<meta name="description" content="Vertex — the complete trading platform. Splash, landing, home, trade, markets, wallet, history, bot trading, profile. Dark fintech design system.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  :root{--bg:#000;--card:#15171b;--ink:#f4f5f7;--mute:#969ba5;--line:#2a2d33;--blue:#3b82f6;--up:#30c976;--glass:rgba(255,255,255,.07)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 'Manrope',-apple-system,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow:hidden}
+
+  /* progress bar (transform-only, 60fps) */
+  #progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60}
+  #progress i{display:block;height:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s cubic-bezier(.3,1,.5,1);will-change:transform}
+
+  /* top bar */
+  header{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 22px;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{width:30px;height:30px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(59,130,246,.4);flex:0 0 auto}
+  .logo svg{width:15px;height:15px}
+  .brand{font-weight:800;font-size:18px;letter-spacing:-.01em}
+  .brand small{color:var(--mute);font-weight:600;font-size:12px;margin-left:10px;letter-spacing:.14em}
+  #title{margin-left:auto;color:var(--mute);font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+  #counter{color:var(--ink);font-weight:800;font-size:13px;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:6px 14px;white-space:nowrap;flex:0 0 auto}
+
+  /* stage */
+  #stage{position:fixed;inset:64px 0 76px 0;display:flex;align-items:center;justify-content:center;z-index:10}
+  #frameBox{width:1280px;height:720px;position:relative;flex:0 0 auto;border-radius:14px;overflow:hidden;box-shadow:0 28px 90px rgba(0,0,0,.6);will-change:transform}
+  #frame{width:1280px;height:720px;border:0;display:block;opacity:1;transition:opacity .16s ease-out;background:var(--bg)}
+  #frame.fading{opacity:0}
+  #preBox{position:absolute;width:1280px;height:720px;visibility:hidden;pointer-events:none;left:-99999px;top:0}
+
+  /* bottom bar */
+  nav{position:fixed;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;gap:16px;padding:0 22px;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .nav-btn{width:48px;height:48px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .12s cubic-bezier(.3,1.6,.5,1),background .12s ease;will-change:transform;flex:0 0 auto}
+  .nav-btn:hover{background:#1c1f25}
+  .nav-btn:active{transform:scale(.93)}
+  .nav-btn[disabled]{opacity:.3;cursor:default;transform:none}
+  .nav-btn .material-icons{font-size:24px}
+  #dots{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;overflow:hidden}
+  .dot{width:8px;height:8px;border-radius:99px;background:#3a3f47;cursor:pointer;transition:background .18s ease,width .18s ease;flex:0 0 auto}
+  .dot.on{background:var(--blue);width:26px}
+  .hint{color:var(--mute);font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap}
+  .hint .material-icons{font-size:15px;color:var(--mute)}
+  #gridBtn{gap:8px;width:auto;padding:0 20px;font:700 13px 'Manrope',sans-serif}
+
+  /* grid overview */
+  #grid{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.94);overflow-y:auto;overflow-x:hidden;padding:96px 4vw 48px;opacity:0;pointer-events:none;transition:opacity .18s ease;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+  #grid.on{opacity:1;pointer-events:auto}
+  #grid .gwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;max-width:1500px;margin:0 auto}
+  .thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--card);transition:transform .15s cubic-bezier(.3,1.4,.5,1),border-color .15s ease;will-change:transform}
+  .thumb:hover{transform:translateY(-3px);border-color:var(--blue)}
+  .thumb .tin{width:1280px;height:720px;border:0;transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
+  .thumb .tlabel{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85));font-size:12.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .thumb .tlabel .num{color:var(--blue);font-weight:800}
+  #gridClose{position:fixed;top:16px;right:20px;z-index:71}
+
+  @media (max-width:720px){.hint{display:none}.brand small{display:none}#title{display:none}}
+</style>
+</head>
+<body>
+
+<div id="progress"><i></i></div>
+
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5 L12 19.5 L19.5 4.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="brand">Vertex <small>TRADING PLATFORM</small></div>
+  <div id="title"></div>
+  <div id="counter">01 / 20</div>
+</header>
+
+<div id="stage">
+  <div id="frameBox">
+    <iframe id="frame" title="Vertex slide" src="slides/slide_01.html" loading="eager"></iframe>
+    <iframe id="preBox" title="" tabindex="-1" aria-hidden="true"></iframe>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-btn" id="prev" title="Previous" role="button" tabindex="0" aria-label="Previous slide"><i class="material-icons">chevron_left</i></div>
+  <div class="nav-btn" id="next" title="Next" role="button" tabindex="0" aria-label="Next slide"><i class="material-icons">chevron_right</i></div>
+  <div id="dots"></div>
+  <div class="hint"><i class="material-icons">keyboard_arrow_left</i><i class="material-icons">keyboard_arrow_right</i> arrow keys</div>
+  <div class="nav-btn" id="gridBtn" role="button" tabindex="0" aria-label="Slide overview"><i class="material-icons">grid_view</i>Overview</div>
+</nav>
+
+<div id="grid" aria-hidden="true">
+  <div class="nav-btn" id="gridClose" role="button" tabindex="0" aria-label="Close overview"><i class="material-icons">close</i></div>
+  <div class="gwrap" id="gwrap"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var N = 20;
+  var TITLES = [
+    'Cover — Trade everything',
+    'Product Vision — one app, every trading flow',
+    'Section 01 — Experience & First Impressions',
+    'Splash Screen — a 3.4-second handshake',
+    'Landing Page — trust before the first tap',
+    'Home Screen — balance that rolls',
+    'Section 02 — Core Trading',
+    'Trade — watch it move, then hold to commit',
+    'Notifications — calm, custom, zero spam',
+    'Markets — every asset, one list',
+    'Currency & Brand Identity — official marks',
+    'Trading History — every order, on the record',
+    'Section 03 — Wallet & Automation',
+    'Wallet — deposit, withdraw, swap, hold',
+    'Bot Trading — strategies with guardrails',
+    'Profile — make it yours',
+    'Design System — one language, every screen',
+    'Capsule System — every control is a pill',
+    'Backend Integration — clean seams for your API',
+    'Closing — Trade everything'
+  ];
+  function src(i){ return 'slides/slide_' + (i<9?'0':'') + (i+1) + '.html'; }
+
+  var cur = Math.min(Math.max(parseInt(location.hash.replace('#',''),10)||1,1),N)-1;
+  var frame=document.getElementById('frame'), preBox=document.getElementById('preBox'),
+      box=document.getElementById('frameBox'), stage=document.getElementById('stage'),
+      counter=document.getElementById('counter'), title=document.getElementById('title'),
+      prevB=document.getElementById('prev'), nextB=document.getElementById('next'),
+      dots=document.getElementById('dots'), prog=document.querySelector('#progress i'),
+      grid=document.getElementById('grid'), gwrap=document.getElementById('gwrap');
+
+  /* ---------- dots ---------- */
+  var dotEls=[];
+  for(var d=0; d<N; d++){
+    var el=document.createElement('span'); el.className='dot'; el.setAttribute('role','button'); el.tabIndex=0;
+    el.setAttribute('aria-label','Slide '+(d+1));
+    el.addEventListener('click',go.bind(null,d));
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); go(+this.dataset.i);} });
+    el.dataset.i=d; dots.appendChild(el); dotEls.push(el);
+  }
+
+  /* ---------- navigation ---------- */
+  var busy=false;
+  function go(i, fromHash){
+    i=Math.min(Math.max(i,0),N-1);
+    if(i===cur && !fromHash) return;
+    cur=i;
+    if(!fromHash) history.replaceState(null,'','#'+(cur+1));
+    counter.textContent=(cur<9?'0':'')+(cur+1)+' / '+N;
+    title.textContent=TITLES[cur];
+    prevB.setAttribute('disabled', cur===0?'':'');
+    nextB.setAttribute('disabled', cur===N-1?'':'');
+    for(var k=0;k<N;k++) dotEls[k].classList.toggle('on',k===cur);
+    prog.style.transform='scaleX('+((cur+1)/N)+')';
+    if(fromHash){ frame.src=src(cur); }
+    else{
+      busy=true; frame.classList.add('fading');
+      preBox.src=src(cur);
+      preBox.addEventListener('load', swap);
+      setTimeout(swap, 350); /* safety net if load event already fired */
+    }
+    function swap(){
+      if(!busy) return;
+      busy=false; preBox.removeEventListener('load', swap);
+      frame.src=src(cur);
+      frame.classList.remove('fading');
+    }
+    if(gridBuilt) markThumbActive();
+  }
+
+  prevB.addEventListener('click',function(){go(cur-1);});
+  nextB.addEventListener('click',function(){go(cur+1);});
+  prevB.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(cur-1);}});
+  nextB.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(cur+1);}});
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(N-1);}
+    else if(e.key==='g'||e.key==='G'){toggleGrid();}
+    else if(e.key==='Escape'){if(grid.classList.contains('on')) toggleGrid();}
+  });
+
+  /* swipe — touch */
+  var tx=0,ty=0;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)) go(cur+(dx<0?1:-1));
+  },{passive:true});
+
+  /* ---------- responsive scale (transform only) ---------- */
+  function fit(){
+    var w=stage.clientWidth, h=stage.clientHeight;
+    var s=Math.min(w/1280,h/720);
+    box.style.transform='scale('+s+')';
+    box.style.transformOrigin='center center';
+  }
+  window.addEventListener('resize',fit,{passive:true});
+  fit();
+
+  /* ---------- grid overview (lazy iframes) ---------- */
+  var gridBuilt=false;
+  var gridBtn=document.getElementById('gridBtn'), gridClose=document.getElementById('gridClose');
+  function toggleGrid(){ grid.classList.toggle('on'); grid.setAttribute('aria-hidden', grid.classList.contains('on')?'false':'true'); if(grid.classList.contains('on')) buildGrid(); }
+  gridBtn.addEventListener('click',toggleGrid);
+  gridClose.addEventListener('click',toggleGrid);
+  function buildGrid(){
+    if(gridBuilt){ markThumbActive(); return; }
+    gridBuilt=true;
+    for(var i=0;i<N;i++){
+      (function(i){
+        var t=document.createElement('div'); t.className='thumb'; t.dataset.i=i; t.setAttribute('role','button'); t.tabIndex=0;
+        t.innerHTML='<iframe class="tin" loading="lazy" title="" tabindex="-1" aria-hidden="true"></iframe><span class="tlabel"><span class="num">'+(i<9?'0':'')+(i+1)+'</span>'+TITLES[i]+'</span>';
+        var f=t.querySelector('.tin');
+        var io=new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ if(en.isIntersecting){ f.src=src(i); io.disconnect(); } });
+        },{root:grid,rootMargin:'220px'});
+        io.observe(t);
+        t.addEventListener('click',function(){ go(i); toggleGrid(); });
+        t.addEventListener('keydown',function(e){ if(e.key==='Enter'){go(i);toggleGrid();} });
+        gwrap.appendChild(t);
+      })(i);
+    }
+    markThumbActive();
+  }
+  function markThumbActive(){
+    var active=gwrap.querySelector('.thumb.active');
+    if(active) active.classList.remove('active');
+    var el=gwrap.querySelector('.thumb[data-i="'+cur+'"]');
+    if(el) el.classList.add('active');
+  }
+
+  go(cur,true);
+})();
+</script>
+</body>
+</html>
