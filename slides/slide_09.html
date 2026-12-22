@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vertex — Notifications: calm, custom, zero spam</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .toast{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);border-radius:99px}
+  .rule-ico{width:42px;height:42px;border-radius:13px;background:var(--navy);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .candle{display:flex;align-items:flex-end;gap:5px;height:100px}
+  .candle i{display:block;width:9px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="slide flex flex-col">
+
+  <!-- header -->
+  <div>
+    <h1 style="font-size:42px;font-weight:800;line-height:1.08;letter-spacing:-.02em">Notifications: <span class="blue">calm, custom, zero spam</span></h1>
+    <p class="mute" style="font-size:17px;margin-top:12px;max-width:960px">No emojis. No popups. One quiet toast system for the whole app — designed for the exact moments money moves.</p>
+  </div>
+
+  <div class="flex-1 flex items-center" style="gap:56px">
+
+    <!-- phone mock -->
+    <div class="phone" style="flex:0 0 auto">
+      <div class="phone-notch"></div>
+      <!-- toast capsule -->
+      <div class="toast" style="display:flex;align-items:center;gap:7px;padding:7px 13px;margin:0 auto;width:max-content">
+        <i class="material-icons up" style="font-size:15px">check_circle</i>
+        <span style="font-size:11.5px;font-weight:600">Buy BTC complete — $100.00</span>
+      </div>
+      <!-- trade screen context -->
+      <div class="card" style="margin-top:14px;padding:14px">
+        <div class="flex items-baseline justify-between">
+          <span style="font-weight:800;font-size:15px">BTC / USD</span>
+          <span class="up" style="font-size:13px;font-weight:700">97,420.50</span>
+        </div>
+        <div class="candle" style="margin-top:12px">
+          <i style="height:30px;background:var(--up)"></i>
+          <i style="height:46px;background:var(--up)"></i>
+          <i style="height:38px;background:var(--down)"></i>
+          <i style="height:58px;background:var(--up)"></i>
+          <i style="height:44px;background:var(--down)"></i>
+          <i style="height:66px;background:var(--up)"></i>
+          <i style="height:52px;background:var(--up)"></i>
+          <i style="height:78px;background:var(--down)"></i>
+          <i style="height:60px;background:var(--up)"></i>
+          <i style="height:88px;background:var(--up)"></i>
+        </div>
+        <div style="margin-top:14px;height:38px;border-radius:99px;background:rgba(48,201,118,.14);border:1px solid var(--up);display:flex;align-items:center;justify-content:center;gap:8px">
+          <i class="material-icons up" style="font-size:16px">touch_app</i>
+          <span class="up" style="font-size:12.5px;font-weight:700;letter-spacing:.05em">HOLD TO BUY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- placement rules -->
+    <div class="card flex-1 flex flex-col" style="padding:6px 24px">
+      <div class="flex items-center" style="gap:14px;padding:15px 0">
+        <div class="rule-ico"><i class="material-icons blue" style="font-size:21px">vertical_align_top</i></div>
+        <p style="font-size:15px;line-height:1.45"><strong>Top-center toast capsule:</strong> frosted glass pill, auto-dismisses after 2 seconds, only one on screen at a time</p>
+      </div>
+      <div class="flex items-center" style="gap:14px;padding:15px 0;border-top:1px solid var(--line)">
+        <div class="rule-ico"><i class="material-icons up" style="font-size:21px">task_alt</i></div>
+        <p style="font-size:15px;line-height:1.45"><strong>Trade executed:</strong> the toast confirms side, pair and exact amount — Buy BTC complete — $100.00 — with a haptic tick</p>
+      </div>
+      <div class="flex items-center" style="gap:14px;padding:15px 0;border-top:1px solid var(--line)">
+        <div class="rule-ico"><i class="material-icons down" style="font-size:21px">error_outline</i></div>
+        <p style="font-size:15px;line-height:1.45"><strong>Order rejected:</strong> inline red message under the amount field — Not enough cash — never a browser alert, never a popup</p>
+      </div>
+      <div class="flex items-center" style="gap:14px;padding:15px 0;border-top:1px solid var(--line)">
+        <div class="rule-ico"><i class="material-icons blue" style="font-size:21px">smart_toy</i></div>
+        <p style="font-size:15px;line-height:1.45"><strong>Bot activity:</strong> no push spam — bot executions carry a BOT badge in History instead of notifying</p>
+      </div>
+      <div class="flex items-center" style="gap:14px;padding:15px 0;border-top:1px solid var(--line)">
+        <div class="rule-ico"><i class="material-icons blue" style="font-size:21px">refresh</i></div>
+        <p style="font-size:15px;line-height:1.45"><strong>Pull-to-refresh:</strong> a subtle Refreshing toast while prices reload</p>
+      </div>
+    </div>
+  </div>
+  <!-- footer chips -->
+  <div class="flex items-center" style="gap:12px;margin-top:20px">
+    <span class="pill"><i class="material-icons blue" style="font-size:16px">do_not_disturb_on</i>No emojis</span>
+    <span class="pill"><i class="material-icons blue" style="font-size:16px">block</i>No browser alerts</span>
+    <span class="pill"><i class="material-icons blue" style="font-size:16px">looks_one</i>One toast at a time</span>
+    <span class="pill"><i class="material-icons blue" style="font-size:16px">timer</i>2s auto-dismiss</span>
+  </div>
+</div>
+</body>
+</html>

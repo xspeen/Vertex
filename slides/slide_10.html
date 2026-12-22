@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Markets — every asset, one list</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  table.pairs{width:100%;border-collapse:collapse}
+  table.pairs th{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--mute);text-align:left;padding:0 14px 12px 14px;border-bottom:1px solid var(--line)}
+  table.pairs td{padding:13px 14px;border-bottom:1px solid rgba(42,45,51,.6);vertical-align:middle}
+  table.pairs tr:last-child td{border-bottom:none}
+  table.pairs tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .pair{font-size:16.5px;font-weight:700}
+  .cat{font-size:14px;color:var(--mute)}
+  .spread{font-size:16px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .live-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(48,201,118,.12);border:1px solid rgba(48,201,118,.4);color:var(--up);border-radius:99px;padding:2px 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .tile .material-icons{font-size:24px;color:var(--blue)}
+  .tile-title{font-size:15.5px;font-weight:700;margin:8px 0 3px}
+  .tile-desc{font-size:13px;line-height:1.45;color:var(--mute)}
+  .footer-chip{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:9px 18px;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .footer-chip .material-icons{font-size:17px;color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="slide" style="display:flex;flex-direction:column;gap:22px">
+
+  <header>
+    <h1 style="font-size:37px;font-weight:800;letter-spacing:-.012em;line-height:1.15">Markets: every asset class on one screen</h1>
+    <p style="font-size:16px;color:var(--mute);margin-top:8px">From gold to Bitcoin, the Markets view groups the world into six tradable categories with live spreads.</p>
+  </header>
+
+  <div style="display:flex;gap:28px;flex:1;min-height:0">
+
+    <!-- left · spread table -->
+    <div style="flex:7;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 10px;display:flex;flex-direction:column">
+      <table class="pairs">
+        <thead>
+          <tr><th>PAIR</th><th>CATEGORY</th><th style="text-align:right">SPREAD</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pair">XAUUSD</td><td class="cat">Metals</td><td class="spread">14 pts</td></tr>
+          <tr><td class="pair">USOIL</td><td class="cat">Energies</td><td class="spread">1 pt</td></tr>
+          <tr><td class="pair">EURUSD</td><td class="cat">Currencies</td><td class="spread">0.5 pts</td></tr>
+          <tr><td class="pair">US30</td><td class="cat">Indices</td><td class="spread">0.7 pts</td></tr>
+          <tr><td class="pair">AMZN</td><td class="cat">Stocks</td><td class="spread">0.5 pts</td></tr>
+          <tr><td class="pair">BTC/USD</td><td class="cat">Crypto</td><td style="text-align:right"><span class="live-pill"><i class="material-icons" style="font-size:13px">bolt</i>live</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--mute);padding:12px 14px 2px;margin-top:auto">Spreads: previous trading day average, subject to market conditions.</p>
+    </div>
+
+    <!-- right · category tiles -->
+    <div style="flex:6;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:14px">
+      <div class="tile"><i class="material-icons">paid</i><div class="tile-title">Metals</div><div class="tile-desc">Gold and silver, the classic safe havens.</div></div>
+      <div class="tile"><i class="material-icons">local_gas_station</i><div class="tile-title">Energies</div><div class="tile-desc">Oil and gas on global demand.</div></div>
+      <div class="tile"><i class="material-icons">currency_exchange</i><div class="tile-title">Currencies</div><div class="tile-desc">Majors and minors, 28 pairs.</div></div>
+      <div class="tile"><i class="material-icons">stacked_line_chart</i><div class="tile-title">Indices</div><div class="tile-desc">Whole markets in one order.</div></div>
+      <div class="tile"><i class="material-icons">trending_up</i><div class="tile-title">Stocks</div><div class="tile-desc">Household names from global exchanges.</div></div>
+      <div class="tile"><i class="material-icons">currency_bitcoin</i><div class="tile-title">Crypto</div><div class="tile-desc">24/7 trading with BTC and majors.</div></div>
+    </div>
+
+  </div>
+
+  <!-- footer chips -->
+  <div style="display:flex;gap:14px;align-items:center">
+    <span class="footer-chip"><i class="material-icons">local_fire_department</i>Trending now</span>
+    <span class="footer-chip"><i class="material-icons">translate</i>Currencies by country: USD · EUR · GBP · KES · JPY · CAD</span>
+  </div>
+
+</div>
+</body>
+</html>
