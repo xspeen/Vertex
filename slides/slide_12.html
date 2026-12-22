@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>History — every order, on the record</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .activity-card{width:372px;flex-shrink:0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column}
+  .act-row{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid rgba(42,45,51,.6)}
+  .act-row:last-child{border-bottom:none}
+  .act-icon{width:40px;height:40px;border-radius:50%;background:var(--navy);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .act-icon .material-icons{font-size:19px}
+  .act-name{font-size:15.5px;font-weight:700;line-height:1.25}
+  .act-time{font-size:12.5px;color:var(--mute);margin-top:2px}
+  .act-amount{margin-left:auto;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+  .feat{display:flex;gap:18px;align-items:flex-start}
+  .feat-icon{width:50px;height:50px;border-radius:50%;border:1px solid var(--blue);background:rgba(59,130,246,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .feat-icon .material-icons{font-size:24px;color:var(--blue)}
+  .feat-title{font-size:17.5px;font-weight:700;line-height:1.3;margin-bottom:4px}
+  .feat-desc{font-size:14.5px;line-height:1.55;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="slide" style="display:flex;flex-direction:column;gap:16px">
+
+  <header>
+    <h1 style="font-size:37px;font-weight:800;letter-spacing:-.012em;line-height:1.15">History: every order on the record</h1>
+    <p style="font-size:16px;color:var(--mute);margin-top:8px">A unified activity log across trading and money movement, with clean drawers for the details.</p>
+  </header>
+
+  <div style="display:flex;gap:44px;flex:1;min-height:0;align-items:center">
+
+    <!-- left · Activity screen mock -->
+    <div class="activity-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)">
+        <div style="font-size:20px;font-weight:800">Activity</div>
+        <i class="material-icons" style="font-size:20px;color:var(--mute)">tune</i>
+      </div>
+
+      <div class="act-row">
+        <div class="act-icon"><i class="material-icons" style="color:var(--up)">south_west</i></div>
+        <div><div class="act-name">Deposit</div><div class="act-time">14:02</div></div>
+        <div class="act-amount up">+$500.00</div>
+      </div>
+
+      <div class="act-row">
+        <div class="act-icon"><i class="material-icons" style="color:var(--blue)">candlestick_chart</i></div>
+        <div><div class="act-name">Buy BTC</div><div class="act-time">14:11</div></div>
+        <div class="act-amount">$100.00</div>
+      </div>
+
+      <div class="act-row">
+        <div class="act-icon"><i class="material-icons" style="color:var(--blue)">swap_horiz</i></div>
+        <div><div class="act-name">Swap from Cash</div><div class="act-time">14:23</div></div>
+        <div class="act-amount">$250.00</div>
+      </div>
+
+      <div class="act-row">
+        <div class="act-icon"><i class="material-icons" style="color:var(--down)">north_east</i></div>
+        <div><div class="act-name">Withdrawal</div><div class="act-time">15:40</div></div>
+        <div class="act-amount down">−$120.00</div>
+      </div>
+    </div>
+
+    <!-- right · four features -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px">
+
+      <div class="feat">
+        <div class="feat-icon"><i class="material-icons">filter_list</i></div>
+        <div>
+          <div class="feat-title">Filterable log</div>
+          <div class="feat-desc">Filter by trades, deposits, withdrawals, swaps or bots — every entry carries its timestamp and exact amount.</div>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon"><i class="material-icons">layers</i></div>
+        <div>
+          <div class="feat-title">Detail drawers</div>
+          <div class="feat-desc">Tap any row and a clean bottom drawer slides up with the full order record — pair, side, quantity, price at execution, fees.</div>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon"><i class="material-icons">hourglass_top</i></div>
+        <div>
+          <div class="feat-title">Loading states</div>
+          <div class="feat-desc">Skeleton shimmer while fetching, and a friendly empty state — “No activity yet. Place a trade or make a deposit”.</div>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon"><i class="material-icons">download</i></div>
+        <div>
+          <div class="feat-title">Export-ready</div>
+          <div class="feat-desc">The same transaction API feeds statements and CSV export.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

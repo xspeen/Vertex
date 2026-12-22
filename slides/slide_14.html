@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wallet — Vertex</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .icon-chip{width:54px;height:54px;border-radius:15px;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.35);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .icon-chip .material-icons{font-size:27px;color:#3b82f6}
+  .action-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+</style>
+</head>
+<body>
+<div class="slide flex flex-col">
+
+  <header>
+    <h1 style="font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.12">Wallet: money movement in clean drawers</h1>
+    <p class="mute" style="font-size:17px;margin-top:10px;max-width:900px">One wallet screen, four flows — each in its own bottom drawer, each confirmed with a deliberate slide or hold.</p>
+  </header>
+
+  <div class="grid grid-cols-2 gap-6 flex-1" style="margin-top:26px">
+
+    <div class="action-card">
+      <div class="flex items-center" style="gap:16px">
+        <div class="icon-chip"><i class="material-icons">add_card</i></div>
+        <h2 style="font-size:23px;font-weight:700">Deposit</h2>
+      </div>
+      <p class="mute" style="font-size:15.5px;line-height:1.55">Choose debit card or bank account, enter the amount, and slide to pay — the drawer confirms with a toast and haptic tick.</p>
+    </div>
+
+    <div class="action-card">
+      <div class="flex items-center" style="gap:16px">
+        <div class="icon-chip"><i class="material-icons">payments</i></div>
+        <h2 style="font-size:23px;font-weight:700">Withdraw</h2>
+      </div>
+      <p class="mute" style="font-size:15.5px;line-height:1.55">Slide to withdraw against available cash, with instant over-balance protection before submission.</p>
+    </div>
+
+    <div class="action-card">
+      <div class="flex items-center" style="gap:16px">
+        <div class="icon-chip"><i class="material-icons">currency_exchange</i></div>
+        <h2 style="font-size:23px;font-weight:700">Swap &amp; Exchange</h2>
+      </div>
+      <p class="mute" style="font-size:15.5px;line-height:1.55">Flip Cash ↔ BTC with one tap of the ⇅ button, live conversion rate shown before you commit.</p>
+    </div>
+
+    <div class="action-card">
+      <div class="flex items-center" style="gap:16px">
+        <div class="icon-chip"><i class="material-icons">lock</i></div>
+        <h2 style="font-size:23px;font-weight:700">Hold</h2>
+      </div>
+      <p class="mute" style="font-size:15.5px;line-height:1.55">Parking balances while positions settle, with holdings visible any time from Home.</p>
+    </div>
+
+  </div>
+
+  <footer class="flex items-center" style="gap:14px;margin-top:24px">
+    <span class="pill"><i class="material-icons" style="font-size:17px;color:#3b82f6">swipe</i>Slide-to-confirm on payments</span>
+    <span class="pill"><i class="material-icons" style="font-size:17px;color:#3b82f6">touch_app</i>Hold-to-confirm on orders</span>
+    <span class="pill"><i class="material-icons" style="font-size:17px;color:#3b82f6">receipt_long</i>Every action lands in History instantly</span>
+  </footer>
+
+</div>
+</body>
+</html>
