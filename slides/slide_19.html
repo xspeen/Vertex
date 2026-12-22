@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backend Integration — Vertex</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .icon-chip{width:48px;height:48px;border-radius:13px;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.35);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .icon-chip .material-icons{font-size:24px;color:#3b82f6}
+  .int-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start}
+</style>
+</head>
+<body>
+<div class="slide flex flex-col">
+
+  <header>
+    <h1 style="font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.12">Backend integration: clean seams, ready for your API</h1>
+    <p class="mute" style="font-size:16.5px;margin-top:10px;max-width:1020px">Today every flow runs on an in-app simulation — a random-walk price generator and local cash/BTC state. Tomorrow you swap in real endpoints without touching the UI.</p>
+  </header>
+
+  <div class="grid grid-cols-3 flex-1" style="gap:20px;margin-top:26px">
+
+    <div class="int-card">
+      <div class="icon-chip"><i class="material-icons">key</i></div>
+      <div>
+        <h2 style="font-size:19px;font-weight:700">Auth</h2>
+        <p class="mute" style="font-size:14.5px;line-height:1.5;margin-top:6px">Register / sign-in, sessions, terms acceptance.</p>
+      </div>
+    </div>
+
+    <div class="int-card">
+      <div class="icon-chip"><i class="material-icons">stream</i></div>
+      <div>
+        <h2 style="font-size:19px;font-weight:700">Market data</h2>
+        <p class="mute" style="font-size:14.5px;line-height:1.5;margin-top:6px">Websocket price feed per pair, candle history.</p>
+      </div>
+    </div>
+
+    <div class="int-card">
+      <div class="icon-chip"><i class="material-icons">shopping_cart</i></div>
+      <div>
+        <h2 style="font-size:19px;font-weight:700">Orders</h2>
+        <p class="mute" style="font-size:14.5px;line-height:1.5;margin-top:6px">Buy, sell, swap execution with validation.</p>
+      </div>
+    </div>
+
+    <div class="int-card">
+      <div class="icon-chip"><i class="material-icons">account_balance</i></div>
+      <div>
+        <h2 style="font-size:19px;font-weight:700">Wallet</h2>
+        <p class="mute" style="font-size:14.5px;line-height:1.5;margin-top:6px">Deposit and withdraw via payment gateway, balances.</p>
+      </div>
+    </div>
+
+    <div class="int-card">
+      <div class="icon-chip"><i class="material-icons">receipt_long</i></div>
+      <div>
+        <h2 style="font-size:19px;font-weight:700">History</h2>
+        <p class="mute" style="font-size:14.5px;line-height:1.5;margin-top:6px">Transaction log API, filters, detail records.</p>
+      </div>
+    </div>
+
+    <div class="int-card">
+      <div class="icon-chip"><i class="material-icons">memory</i></div>
+      <div>
+        <h2 style="font-size:19px;font-weight:700">Bot engine</h2>
+        <p class="mute" style="font-size:14.5px;line-height:1.5;margin-top:6px">Strategy runner, backtest data, kill switch.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="card" style="margin-top:22px;border-left:4px solid #3b82f6;display:flex;align-items:center;gap:14px;padding:18px 24px">
+    <i class="material-icons" style="font-size:26px;color:#3b82f6">sync_alt</i>
+    <p style="font-size:15.5px;line-height:1.5"><strong style="font-weight:700">Simulated today:</strong> prices tick every 1.5s locally · Replace with live feeds when your backend is connected — the screens are already built for it.</p>
+  </footer>
+
+</div>
+</body>
+</html>

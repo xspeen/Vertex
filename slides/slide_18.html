@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vertex — The capsule system: every control is a pill</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .spec-ico{width:40px;height:40px;border-radius:12px;background:var(--navy);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .mock{background:#0d0f13;border:1px solid var(--line);border-radius:99px;display:flex;align-items:center}
+  .mock-label{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.05em;margin-top:10px;text-align:center}
+  @keyframes shimmer{0%{background-position:180px 0}100%{background-position:-180px 0}}
+  .sk{height:12px;border-radius:99px;background:linear-gradient(90deg,#1c1f25 25%,#2c313a 50%,#1c1f25 75%);background-size:360px 100%;animation:shimmer 1.5s infinite linear}
+</style>
+</head>
+<body>
+<div class="slide flex flex-col">
+
+  <!-- header -->
+  <div>
+    <h1 style="font-size:42px;font-weight:800;line-height:1.08;letter-spacing:-.02em">The capsule system: <span class="blue">every control is a pill</span></h1>
+    <p class="mute" style="font-size:16.5px;margin-top:11px;max-width:980px">One radius, one blur, one spring — the capsule primitive shapes the entire interface, from splash to sign-out.</p>
+  </div>
+
+  <div class="flex-1 flex" style="gap:32px;margin-top:26px">
+
+    <!-- anatomy card -->
+    <div class="card" style="width:404px;flex:0 0 auto;padding:22px;display:flex;flex-direction:column">
+      <div aria-hidden="true" data-decor style="height:58px;border-radius:99px;background:rgba(255,255,255,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;gap:10px">
+        <i class="material-icons blue" style="font-size:20px">rounded_corner</i>
+        <span style="font-size:19px;font-weight:800">R 99</span>
+      </div>
+      <div class="flex flex-col" style="gap:17px;margin-top:22px">
+        <div class="flex items-start" style="gap:14px">
+          <div class="spec-ico"><i class="material-icons blue" style="font-size:20px">rounded_corner</i></div>
+          <p style="font-size:14.5px;line-height:1.45"><strong>99px border radius</strong> — a full pill at every height</p>
+        </div>
+        <div class="flex items-start" style="gap:14px">
+          <div class="spec-ico"><i class="material-icons blue" style="font-size:20px">blur_on</i></div>
+          <p style="font-size:14.5px;line-height:1.45"><strong>Frosted glass</strong> — 16px backdrop blur over dark surfaces</p>
+        </div>
+        <div class="flex items-start" style="gap:14px">
+          <div class="spec-ico"><i class="material-icons blue" style="font-size:20px">animation</i></div>
+          <p style="font-size:14.5px;line-height:1.45"><strong>Spring easing</strong> — cubic-bezier(.3,1.8,.5,1) for motion that lands softly</p>
+        </div>
+        <div class="flex items-start" style="gap:14px">
+          <div class="spec-ico"><i class="material-icons blue" style="font-size:20px">touch_app</i></div>
+          <p style="font-size:14.5px;line-height:1.45"><strong>Press feedback</strong> — controls scale to .93 on touch</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- component grid -->
+    <div class="flex-1 flex flex-col">
+      <div class="grid grid-cols-3" style="gap:16px">
+        <!-- 1 segmented capsule -->
+        <div class="card" style="padding:16px 14px">
+          <div class="mock" style="padding:4px;height:44px">
+            <span style="flex:1;text-align:center;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.12);border-radius:99px;height:36px;display:flex;align-items:center;justify-content:center">Overview</span>
+            <span style="flex:1;text-align:center;font-size:12.5px;font-weight:700;color:var(--mute)">Holdings</span>
+          </div>
+          <div class="mock-label">Segmented capsule</div>
+        </div>
+        <!-- 2 slide to confirm -->
+        <div class="card" style="padding:16px 14px">
+          <div class="mock" style="padding:5px;height:44px;position:relative">
+            <span style="width:34px;height:34px;border-radius:99px;background:var(--blue);flex:0 0 auto"></span>
+            <span style="flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--mute);margin-right:12px">Slide to pay</span>
+          </div>
+          <div class="mock-label">Slide to confirm</div>
+        </div>
+        <!-- 3 hold to confirm -->
+        <div class="card" style="padding:16px 14px">
+          <div style="height:44px;border-radius:99px;border:1px solid var(--up);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+            <span style="position:absolute;left:0;top:0;bottom:0;width:60%;background:rgba(48,201,118,.25)"></span>
+            <span class="up" style="position:relative;font-size:12.5px;font-weight:700;letter-spacing:.04em">HOLD TO BUY</span>
+          </div>
+          <div class="mock-label">Hold to confirm</div>
+        </div>
+        <!-- 4 tab bar -->
+        <div class="card" style="padding:16px 14px">
+          <div class="mock" style="height:46px;justify-content:space-between;padding:0 8px">
+            <i class="material-icons" style="font-size:20px;color:var(--mute)">home</i>
+            <i class="material-icons" style="font-size:20px;color:var(--mute)">candlestick_chart</i>
+            <span style="width:38px;height:32px;border-radius:99px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center"><i class="material-icons blue" style="font-size:19px">account_balance_wallet</i></span>
+            <i class="material-icons" style="font-size:20px;color:var(--mute)">receipt_long</i>
+            <i class="material-icons" style="font-size:20px;color:var(--mute)">person</i>
+          </div>
+          <div class="mock-label">Bottom tab bar</div>
+        </div>
+        <!-- 5 toast capsule -->
+        <div class="card" style="padding:16px 14px">
+          <div class="mock" style="height:44px;justify-content:center;gap:9px;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.15);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+            <i class="material-icons up" style="font-size:17px">check_circle</i>
+            <span style="font-size:12.5px;font-weight:600">Deposit complete</span>
+          </div>
+          <div class="mock-label">Toast capsule</div>
+        </div>
+        <!-- 6 skeleton shimmer -->
+        <div class="card" style="padding:16px 14px;display:flex;flex-direction:column">
+          <div class="flex flex-col" style="gap:9px;margin:auto 0;width:100%">
+            <span class="sk" style="width:100%"></span>
+            <span class="sk" style="width:72%"></span>
+            <span class="sk" style="width:45%"></span>
+          </div>
+          <div class="mock-label">Skeleton shimmer</div>
+        </div>
+      </div>
+      <p class="mute" style="font-size:15px;margin-top:20px">Same DNA on every screen — capsules make Vertex feel like one continuous surface.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
