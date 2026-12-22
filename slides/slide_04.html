@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vertex — Splash Screen</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .chev-sm{width:17px;height:17px;border-left:7px solid #fff;border-bottom:7px solid #fff;transform:rotate(-45deg);margin-top:-5px}
+  .dot{width:14px;height:14px;border-radius:99px;background:#3b82f6;box-shadow:0 0 0 5px rgba(59,130,246,.16)}
+  .achip{width:100%;background:#15171b;border:1px solid #2a2d33;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+  .achip .material-icons{font-size:18px;color:#3b82f6;flex-shrink:0}
+  .achip p{font-size:12px;line-height:1.5;color:#969ba5}
+  .achip b{color:#f4f5f7;font-weight:700}
+</style>
+</head>
+<body>
+<div class="slide" style="padding:56px 60px;display:flex;flex-direction:column">
+
+  <h1 style="font-size:38px;font-weight:800;letter-spacing:-.02em">Splash screen: a 3.4-second handshake</h1>
+
+  <div style="display:flex;gap:44px;flex:1;align-items:center">
+
+    <!-- timeline -->
+    <div style="flex:1">
+      <div style="position:relative">
+        <div data-decor aria-hidden="true" style="position:absolute;top:6px;left:7px;width:617px;height:2px;background:#2a2d33"></div>
+        <div style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+
+          <div>
+            <div class="dot"></div>
+            <div style="margin-top:24px;font-size:25px;font-weight:800;color:#3b82f6">0.0s</div>
+            <div style="margin-top:8px;font-size:17px;font-weight:800">Logo pops in</div>
+            <div style="margin-top:7px;font-size:13.5px;line-height:1.55;color:#969ba5">blue rounded square scales from 0 with a spring bounce (cubic-bezier .3,1.6,.5,1)</div>
+          </div>
+
+          <div>
+            <div class="dot"></div>
+            <div style="margin-top:24px;font-size:25px;font-weight:800;color:#3b82f6">0.5s</div>
+            <div style="margin-top:7px;font-size:17px;font-weight:800">Wordmark reveals</div>
+            <div style="margin-top:7px;font-size:13.5px;line-height:1.55;color:#969ba5">the word Vertex slides in behind a clip-path wipe, settling beside the mark</div>
+          </div>
+
+          <div>
+            <div class="dot"></div>
+            <div style="margin-top:24px;font-size:25px;font-weight:800;color:#3b82f6">2.75s</div>
+            <div style="margin-top:7px;font-size:17px;font-weight:800">Blue wash</div>
+            <div style="margin-top:7px;font-size:13.5px;line-height:1.55;color:#969ba5">a #3b82f6 circle expands from center (scale 0 → 30) and floods the whole screen</div>
+          </div>
+
+          <div>
+            <div class="dot"></div>
+            <div style="margin-top:24px;font-size:25px;font-weight:800;color:#3b82f6">3.4s</div>
+            <div style="margin-top:7px;font-size:17px;font-weight:800">Enter app</div>
+            <div style="margin-top:7px;font-size:13.5px;line-height:1.55;color:#969ba5">the wash fades out into the landing page</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="pill" style="margin-top:44px;width:fit-content;color:#f4f5f7">
+        <i class="material-icons" style="font-size:16px;color:#3b82f6" aria-hidden="true">schedule</i>
+        0.0s → 0.5s → 2.75s → 3.4s — enter app
+      </div>
+    </div>
+
+    <!-- phone + a11y chips -->
+    <div style="width:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+
+      <div class="phone" style="height:372px">
+        <div class="phone-notch"></div>
+        <div style="height:280px;background:#000;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:12px">
+          <div style="width:48px;height:48px;border-radius:14px;background:#3b82f6;box-shadow:0 12px 36px rgba(59,130,246,.5);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <div class="chev-sm"></div>
+          </div>
+          <div style="font-size:38px;font-weight:800;color:#f4f5f7;letter-spacing:-.01em">Vertex</div>
+        </div>
+      </div>
+
+      <div class="achip">
+        <i class="material-icons" aria-hidden="true">accessibility_new</i>
+        <p><b>prefers-reduced-motion:</b> collapses to a 600ms simple fade</p>
+      </div>
+      <div class="achip">
+        <i class="material-icons" aria-hidden="true">visibility</i>
+        <p><b>aria-label + role=img</b> for screen readers</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
