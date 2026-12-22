@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Trade — watch it move, then hold to commit</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .feature-row{display:flex;gap:18px;align-items:flex-start}
+  .feature-icon{width:48px;height:48px;border-radius:14px;background:var(--navy);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .feature-icon .material-icons{font-size:24px;color:var(--blue)}
+  .feature-title{font-size:17px;font-weight:700;line-height:1.3;margin-bottom:4px}
+  .feature-desc{font-size:14.5px;line-height:1.5;color:var(--mute)}
+  .caption-chip{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;background:rgba(7,8,10,.78);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--ink);backdrop-filter:blur(6px)}
+  .caption-chip .material-icons{font-size:16px;color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="slide" style="display:flex;flex-direction:column;gap:28px">
+
+  <header style="display:flex;align-items:center;gap:18px">
+    <div data-decor aria-hidden="true" style="width:6px;height:42px;border-radius:3px;background:var(--blue);flex-shrink:0"></div>
+    <h1 style="font-size:37px;font-weight:800;letter-spacing:-.012em;line-height:1.15">Trade: watch the market move, then hold to commit</h1>
+  </header>
+
+  <div style="display:flex;gap:40px;flex:1;min-height:0">
+
+    <!-- left · product image -->
+    <figure style="position:relative;width:426px;flex-shrink:0">
+      <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/30bbc22744ca.png"
+           alt="Hand holding smartphone with EURUSD candlestick chart and Buy / Sell buttons"
+           style="width:426px;height:100%;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.55)">
+      <figcaption class="caption-chip"><i class="material-icons">candlestick_chart</i>Live-style charting on every pair</figcaption>
+    </figure>
+
+    <!-- right · five features -->
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0">
+
+      <div class="feature-row">
+        <div class="feature-icon"><i class="material-icons">show_chart</i></div>
+        <div>
+          <div class="feature-title">A chart that never sits still</div>
+          <div class="feature-desc">Candles update every 1.5 seconds with a random-walk feed; price, high and low re-render live in green and red.</div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-icon"><i class="material-icons">swap_horiz</i></div>
+        <div>
+          <div class="feature-title">Buy / Sell segmented control</div>
+          <div class="feature-desc">Switches side instantly, button recolors green for Buy and red for Sell, amount preserved.</div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-icon"><i class="material-icons">attach_money</i></div>
+        <div>
+          <div class="feature-title">Amount selection</div>
+          <div class="feature-desc">Type any USD amount, with live context of available cash and BTC held; over-balance orders are rejected with a toast.</div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-icon"><i class="material-icons">speed</i></div>
+        <div>
+          <div class="feature-title">Volatility at a glance</div>
+          <div class="feature-desc">Per-pair volatility indicator and 24h range so traders size positions with their eyes open.</div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-icon"><i class="material-icons">touch_app</i></div>
+        <div>
+          <div class="feature-title">Hold to confirm</div>
+          <div class="feature-desc">Press and hold for 1 second with a progress fill — no accidental taps, with haptic vibration on completion.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
