@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+
+/* ── Vertex deck palette (extracted from Vertex (2).html — unchanged values) ── */
+:root{
+  color-scheme:dark;
+  --bg:#000;
+  --card:#15171b;
+  --navy:#081022;
+  --ink:#f4f5f7;
+  --mute:#969ba5;
+  --line:#2a2d33;
+  --blue:#3b82f6;
+  --up:#30c976;
+  --down:#ff5a52;
+  --glass:rgba(255,255,255,.09);
+  /* typography tokens */
+  --font-heading:'Manrope',-apple-system,sans-serif;
+  --font-body:'Manrope',-apple-system,sans-serif;
+  --font-num:'Manrope',-apple-system,sans-serif;
+  --fs-display:64px;
+  --fs-h1:44px;
+  --fs-h2:28px;
+  --fs-h3:20px;
+  --fs-body:16px;
+  --fs-small:13px;
+  --fs-micro:11px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+
+/* slide canvas */
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg);padding:64px}
+
+/* surfaces */
+.card{background:var(--card);border-radius:20px;padding:16px}
+.navy{background:var(--navy);color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:8px 18px;font-weight:600;font-size:var(--fs-small)}
+
+/* text helpers (color only) */
+.mute{color:var(--mute)}
+.up{color:var(--up)}
+.down{color:var(--down)}
+.blue{color:var(--blue)}
+
+/* phone mockup frame */
+.phone{width:250px;border:8px solid #2b2e34;border-radius:44px;padding:12px;background:#07080a}
+.phone-notch{width:80px;height:22px;background:#2b2e34;border-radius:20px;margin:0 auto 14px}
