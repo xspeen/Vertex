@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design System — Vertex</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .swatch{display:flex;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .swatch:last-of-type{border-bottom:none}
+  .chip-c{width:36px;height:36px;border-radius:10px;flex:0 0 auto;border:1px solid var(--line)}
+  .hex{font-weight:700;font-size:14.5px;letter-spacing:.01em}
+  .sname{color:var(--mute);font-size:13.5px;margin-left:auto;text-align:right}
+  .mock-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+  .mock-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  @keyframes shimmer{0%{background-position:-220px 0}100%{background-position:220px 0}}
+  .sk{height:11px;border-radius:6px;background:linear-gradient(90deg,#22252b 25%,#33373f 50%,#22252b 75%);background-size:220px 100%;animation:shimmer 1.4s infinite linear}
+</style>
+</head>
+<body>
+<div class="slide flex flex-col">
+
+  <header>
+    <h1 style="font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.12">Design system: one language, every screen</h1>
+  </header>
+
+  <div class="flex flex-1" style="gap:36px;margin-top:24px;min-height:0">
+
+    <!-- Left: color system -->
+    <div style="width:440px;flex:0 0 auto" class="flex flex-col">
+      <p class="mock-label" style="margin-bottom:10px">Color system</p>
+      <div class="card" style="padding:14px 20px">
+        <div class="swatch"><span class="chip-c" style="background:#000000"></span><span class="hex">#000000</span><span class="sname">Background</span></div>
+        <div class="swatch"><span class="chip-c" style="background:#15171b"></span><span class="hex">#15171b</span><span class="sname">Card</span></div>
+        <div class="swatch"><span class="chip-c" style="background:#081022"></span><span class="hex">#081022</span><span class="sname">Navy sections</span></div>
+        <div class="swatch"><span class="chip-c" style="background:#3b82f6"></span><span class="hex">#3b82f6</span><span class="sname">Accent blue</span></div>
+        <div class="swatch"><span class="chip-c" style="background:#30c976"></span><span class="hex">#30c976</span><span class="sname">Market up</span></div>
+        <div class="swatch"><span class="chip-c" style="background:#ff5a52"></span><span class="hex">#ff5a52</span><span class="sname">Market down</span></div>
+        <div class="swatch"><span class="chip-c" style="background:#969ba5"></span><span class="hex">#969ba5</span><span class="sname">Muted text</span></div>
+      </div>
+      <div class="card" style="margin-top:14px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;border-left:3px solid #3b82f6">
+        <i class="material-icons" style="font-size:20px;color:#3b82f6;margin-top:2px">text_fields</i>
+        <p style="font-size:14.5px;line-height:1.5"><strong style="font-weight:700">Typography:</strong> Manrope everywhere — 800 for display, 600 for emphasis, tabular numerals for every number on screen.</p>
+      </div>
+    </div>
+
+    <!-- Right: component gallery -->
+    <div class="flex-1 flex flex-col" style="min-width:0">
+      <p class="mock-label" style="margin-bottom:10px">Component gallery</p>
+      <div class="grid grid-cols-2 flex-1" style="gap:14px">
+
+        <div class="mock-card">
+          <p class="mock-label">Segmented control</p>
+          <div style="display:flex;background:#0c0e11;border:1px solid var(--line);border-radius:99px;padding:4px">
+            <span style="flex:1;text-align:center;padding:7px 0;border-radius:99px;background:rgba(255,255,255,.16);font-size:13.5px;font-weight:700">Overview</span>
+            <span style="flex:1;text-align:center;padding:7px 0;font-size:13.5px;font-weight:600" class="mute">Holdings</span>
+          </div>
+        </div>
+
+        <div class="mock-card">
+          <p class="mock-label">Slide to confirm</p>
+          <div style="position:relative;background:#0c0e11;border:1px solid var(--line);border-radius:99px;height:42px;overflow:hidden">
+            <span class="mute" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:600">Slide to pay</span>
+            <span style="position:absolute;right:5px;top:5px;width:32px;height:32px;border-radius:99px;background:#3b82f6;display:flex;align-items:center;justify-content:center"><i class="material-icons" style="font-size:18px;color:#071019;font-weight:700">swipe_right</i></span>
+          </div>
+        </div>
+
+        <div class="mock-card">
+          <p class="mock-label">Hold to confirm</p>
+          <div style="display:flex;background:#0c0e11;border:1px solid var(--line);border-radius:99px;height:42px;overflow:hidden">
+            <span style="width:62%;background:#30c976;border-radius:99px 0 0 99px;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:#04160b">Hold to confirm</span>
+          </div>
+        </div>
+
+        <div class="mock-card">
+          <p class="mock-label">Tab bar pill</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#0c0e11;border:1px solid var(--line);border-radius:99px;height:42px;padding:0 26px;margin:0 60px">
+            <span style="width:8px;height:8px;border-radius:99px;background:#3a3f47"></span>
+            <span style="width:8px;height:8px;border-radius:99px;background:#3a3f47"></span>
+            <span style="width:26px;height:8px;border-radius:99px;background:#3b82f6"></span>
+            <span style="width:8px;height:8px;border-radius:99px;background:#3a3f47"></span>
+            <span style="width:8px;height:8px;border-radius:99px;background:#3a3f47"></span>
+          </div>
+        </div>
+
+        <div class="mock-card">
+          <p class="mock-label">Toast</p>
+          <div style="display:inline-flex;align-self:center;align-items:center;gap:9px;background:#0c0e11;border:1px solid var(--line);border-radius:99px;padding:9px 20px">
+            <i class="material-icons" style="font-size:18px;color:#30c976">check_circle</i>
+            <span style="font-size:13.5px;font-weight:600">Deposit complete</span>
+          </div>
+        </div>
+
+        <div class="mock-card">
+          <p class="mock-label">Skeleton shimmer</p>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <span class="sk" style="width:78%"></span>
+            <span class="sk" style="width:100%"></span>
+            <span class="sk" style="width:56%"></span>
+          </div>
+        </div>
+
+      </div>
+      <p class="mute" style="font-size:14.5px;margin-top:14px;display:flex;align-items:center;gap:8px"><i class="material-icons" style="font-size:17px;color:#3b82f6">widgets</i>Reusable primitives keep splash, landing and app visually identical.</p>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
