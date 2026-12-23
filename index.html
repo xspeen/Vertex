@@ -227,6 +227,7 @@
   function markThumbActive(){
     var active=gwrap.querySelector('.thumb.active');
     if(active) active.classList.remove('active');
+    var t=gwrap.children[cur-0]; /* index 0 is close button? no, close is outside gwrap */
     var el=gwrap.querySelector('.thumb[data-i="'+cur+'"]');
     if(el) el.classList.add('active');
   }
